@@ -352,40 +352,135 @@
 #     time.sleep(0.5)  # Какой-то код
 # # Вывод: Блок выполнился за 0.500... сек
 
-def check_status(code):
-    if code == 200:
-        return "OK"
-    elif code == 404:  
-        return "Not Found"
-    else:
-        return "Error"
+# def check_status(code):
+#     if code == 200:
+#         return "OK"
+#     elif code == 404:  
+#         return "Not Found"
+#     else:
+#         return "Error"
 
-user = {"id": 101, "name": "Alex", "role": "admin"}
+# user = {"id": 101, "name": "Alex", "role": "admin"}
 
-def is_admin(user_data):
-    return user_data.get("role") == "admin"
+# def is_admin(user_data):
+#     return user_data.get("role") == "admin"
+
+# class ApiClient:
+#     def __init__(self, base_url):
+#         self.base_url = base_url 
+
+#     def get_full_url(self, endpoint):
+#         return self.base_url + endpoint
+    
+# def safe_divide(a, b):
+#     try:
+#         return a / b
+#     except ZeroDivisionError:
+#         return "На ноль делить нельзя"
+
+# codes = [200, 404, 200, 500, 201, 400]
+# errors = [i for i in codes if i >= 400]
+
+
+# auth_header = "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
+
+# def extract_token(header):
+#     if  " " not in header:
+#         return None
+#     value = header.split(" ")
+#     return value[1]
+
+# elements = [1, 2, 2, 3, 1, 4]
+
+# def get_unique_items(items):
+#     result = []
+#     for i in items:
+#         if i not in result:
+#             result.append(i)
+#     return result 
+
+# print(get_unique_items(elements))
+
+api_response = {
+    "orders": [
+        {"id": 101, "status": "paid", "amount": 1500, "is_test": False},
+        {"id": 102, "status": "pending", "amount": 2000, "is_test": False},
+        {"id": 103, "status": "paid", "amount": 500},
+        {"id": 104, "status": "paid", "amount": 3000, "is_test": True},
+        {"id": 105, "status": "paid", "amount": 1200},
+    ]
+}
+
+def get_valid_order_ids(response: dict) -> list:
+    valid_ids = []
+    for order in response.get("orders", []):
+        is_paid = order.get("status") == "paid"
+        is_big_amount = order.get("amount", 0) > 1000
+        is_not_test = not order.get("is_test", False)
+
+        if is_paid and is_big_amount and is_not_test:
+            valid_ids.append(order["id"])
+
+    return valid_ids
+
+print(get_valid_order_ids(api_response))
+
+
+expected_tags = ["smoke", "auth", "api", "regression"]
+actual_tags = ["api", "smoke", "ui", "critical"]
+
+def compare_tags(expected: list, actual: list) -> dict:
+    exp_set = set(expected)
+    act_set = set(actual)
+    missing = sorted(exp_set - act_set)
+    unexpected = sorted(act_set - exp_set)
+    return {"missing": missing, "unexpected": unexpected}
+
+print(compare_tags(expected_tags, actual_tags))
 
 class ApiClient:
-    def __init__(self, base_url):
-        self.base_url = base_url 
+    def __init__(self, base_url: str):
+        self.base_url = base_url
+        self._token = None
 
-    def get_full_url(self, endpoint):
-        return self.base_url + endpoint
+    def set_token(self, token: str):
+        self._token = token
+
+    def get_auth_headers(self) -> dict:
+        if self._token is None: 
+            raise ValueError("Токен не задан")
+        return {"Authorization": f"Bearer {self._token}"}
     
-def safe_divide(a, b):
-    try:
-        return a / b
-    except ZeroDivisionError:
-        return "На ноль делить нельзя"
+class BasePage:
+    def __init__(self, url: str):
+        self.url = url
 
-codes = [200, 404, 200, 500, 201, 400]
-errors = [i for i in codes if i >= 400]
+    def open(self):
+        print(f"Открываю страницу: {self.url}")
 
+    def get_title(self): 
+        return "Базовая страница"
+    
+class LoginPage(BasePage):
+    def __init__(self):
+        super().__init__("https://site.ru")
 
-auth_header = "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
+    def get_title(self):
+        return "Страница входа"
+    
+    def login(self, user: str):
+        print(f"Вхожу под пользователем {user} на {self.url}")
 
-def extract_token(header):
-    if  " " not in header:
-        return None
-    value = header.split(" ")
-    return value[1]
+        
+class Product:
+    def __init__(self, name: str, price: int):
+        self.name = name
+        self.price = price
+
+    @staticmethod
+    def is_valid_price(price: int) -> bool:
+        return price > 0
+        
+    @classmethod
+    def create_free_sample(cls, name: str):
+        return cls(name, 0)
