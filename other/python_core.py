@@ -401,86 +401,100 @@
 
 # print(get_unique_items(elements))
 
-api_response = {
-    "orders": [
-        {"id": 101, "status": "paid", "amount": 1500, "is_test": False},
-        {"id": 102, "status": "pending", "amount": 2000, "is_test": False},
-        {"id": 103, "status": "paid", "amount": 500},
-        {"id": 104, "status": "paid", "amount": 3000, "is_test": True},
-        {"id": 105, "status": "paid", "amount": 1200},
-    ]
-}
+# api_response = {
+#     "orders": [
+#         {"id": 101, "status": "paid", "amount": 1500, "is_test": False},
+#         {"id": 102, "status": "pending", "amount": 2000, "is_test": False},
+#         {"id": 103, "status": "paid", "amount": 500},
+#         {"id": 104, "status": "paid", "amount": 3000, "is_test": True},
+#         {"id": 105, "status": "paid", "amount": 1200},
+#     ]
+# }
 
-def get_valid_order_ids(response: dict) -> list:
-    valid_ids = []
-    for order in response.get("orders", []):
-        is_paid = order.get("status") == "paid"
-        is_big_amount = order.get("amount", 0) > 1000
-        is_not_test = not order.get("is_test", False)
+# def get_valid_order_ids(response: dict) -> list:
+#     valid_ids = []
+#     for order in response.get("orders", []):
+#         is_paid = order.get("status") == "paid"
+#         is_big_amount = order.get("amount", 0) > 1000
+#         is_not_test = not order.get("is_test", False)
 
-        if is_paid and is_big_amount and is_not_test:
-            valid_ids.append(order["id"])
+#         if is_paid and is_big_amount and is_not_test:
+#             valid_ids.append(order["id"])
 
-    return valid_ids
+#     return valid_ids
 
-print(get_valid_order_ids(api_response))
+# print(get_valid_order_ids(api_response))
 
 
-expected_tags = ["smoke", "auth", "api", "regression"]
-actual_tags = ["api", "smoke", "ui", "critical"]
+# expected_tags = ["smoke", "auth", "api", "regression"]
+# actual_tags = ["api", "smoke", "ui", "critical"]
 
-def compare_tags(expected: list, actual: list) -> dict:
-    exp_set = set(expected)
-    act_set = set(actual)
-    missing = sorted(exp_set - act_set)
-    unexpected = sorted(act_set - exp_set)
-    return {"missing": missing, "unexpected": unexpected}
+# def compare_tags(expected: list, actual: list) -> dict:
+#     exp_set = set(expected)
+#     act_set = set(actual)
+#     missing = sorted(exp_set - act_set)
+#     unexpected = sorted(act_set - exp_set)
+#     return {"missing": missing, "unexpected": unexpected}
 
-print(compare_tags(expected_tags, actual_tags))
+# print(compare_tags(expected_tags, actual_tags))
 
-class ApiClient:
-    def __init__(self, base_url: str):
-        self.base_url = base_url
-        self._token = None
+# class ApiClient:
+#     def __init__(self, base_url: str):
+#         self.base_url = base_url
+#         self._token = None
 
-    def set_token(self, token: str):
-        self._token = token
+#     def set_token(self, token: str):
+#         self._token = token
 
-    def get_auth_headers(self) -> dict:
-        if self._token is None: 
-            raise ValueError("Токен не задан")
-        return {"Authorization": f"Bearer {self._token}"}
+#     def get_auth_headers(self) -> dict:
+#         if self._token is None: 
+#             raise ValueError("Токен не задан")
+#         return {"Authorization": f"Bearer {self._token}"}
     
-class BasePage:
-    def __init__(self, url: str):
-        self.url = url
+# class BasePage:
+#     def __init__(self, url: str):
+#         self.url = url
 
-    def open(self):
-        print(f"Открываю страницу: {self.url}")
+#     def open(self):
+#         print(f"Открываю страницу: {self.url}")
 
-    def get_title(self): 
-        return "Базовая страница"
+#     def get_title(self): 
+#         return "Базовая страница"
     
-class LoginPage(BasePage):
-    def __init__(self):
-        super().__init__("https://site.ru")
+# class LoginPage(BasePage):
+#     def __init__(self):
+#         super().__init__("https://site.ru")
 
-    def get_title(self):
-        return "Страница входа"
+#     def get_title(self):
+#         return "Страница входа"
     
-    def login(self, user: str):
-        print(f"Вхожу под пользователем {user} на {self.url}")
+#     def login(self, user: str):
+#         print(f"Вхожу под пользователем {user} на {self.url}")
 
         
-class Product:
-    def __init__(self, name: str, price: int):
-        self.name = name
-        self.price = price
+# class Product:
+#     def __init__(self, name: str, price: int):
+#         self.name = name
+#         self.price = price
 
-    @staticmethod
-    def is_valid_price(price: int) -> bool:
-        return price > 0
+#     @staticmethod
+#     def is_valid_price(price: int) -> bool:
+#         return price > 0
         
-    @classmethod
-    def create_free_sample(cls, name: str):
-        return cls(name, 0)
+#     @classmethod
+#     def create_free_sample(cls, name: str):
+#         return cls(name, 0)
+    
+
+
+class User:
+    def __init__(self, login, role):
+        self.login = login
+        self.role = role
+    
+    def get_info(self):
+        return f"Пользователь: {self.login}, роль: {self.role}"
+    
+user =  User("admin", "manager")
+
+print(user.get_info())
