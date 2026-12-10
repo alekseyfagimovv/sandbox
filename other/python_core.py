@@ -487,14 +487,54 @@
     
 
 
-class User:
-    def __init__(self, login, role):
-        self.login = login
-        self.role = role
+# class User:
+#     def __init__(self, login, role):
+#         self.login = login
+#         self.role = role
     
-    def get_info(self):
-        return f"Пользователь: {self.login}, роль: {self.role}"
+#     def get_info(self):
+#         return f"Пользователь: {self.login}, роль: {self.role}"
     
-user =  User("admin", "manager")
+# user =  User("admin", "manager")
 
-print(user.get_info())
+# print(user.get_info())
+
+
+results = [
+    "test_login passed",
+    "test_logout passed",
+    "test_cart failed",
+    "test_checkout skipped",
+    "test_profile failed",
+]
+
+# Посчитать количество тестов в каждом статусе.
+# Собрать список имён упавших тестов (в том же порядке, что и на входе).
+# Вернуть словарь:
+# {
+#     "passed": int,
+#     "failed": int,
+#     "skipped": int,
+#     "failed_tests": list[str],
+# }
+
+# {
+#     "passed": 2,
+#     "failed": 2,
+#     "skipped": 1,
+#     "failed_tests": ["test_cart", "test_profile"],
+# }
+
+
+def summarize(results: list[str]) -> dict:
+    summary = {"passed": 0, "failed": 0, "skipped": 0, "failed_tests": []}
+
+    for line in results:
+        name, status = line.split()
+        if status in summary:            # passed / failed / skipped
+            summary[status] += 1
+        if status == "failed":
+            summary["failed_tests"].append(name)
+    return summary
+
+print(summarize(results))
